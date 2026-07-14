@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator - GST Compliant Indian Invoicing</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="brand-name">InvoiceGen</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-cta">
+                <a href="invoice.html" class="btn-primary">Create Invoice</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        The invoice generator with
+                        <span class="gradient-text">GST compliance</span> built in
+                    </h1>
+                    <p class="hero-subtitle">
+                        From business setup to tax filing, InvoiceGen is where Indian businesses create professional, legally compliant invoices.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="invoice.html" class="btn-primary btn-large">
+                            <span>Create Invoice</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-preview">
+                    <div class="preview-window">
+                        <div class="window-header">
+                            <div class="window-controls">
+                                <span class="control red"></span>
+                                <span class="control yellow"></span>
+                                <span class="control green"></span>
+                            </div>
+                            <div class="window-title">Invoice Generator</div>
+                        </div>
+                        <div class="window-content">
+                            <div class="feature-list">
+                                <div class="feature-item completed">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <polyline points="20 6 9 17 4 12" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Auto-calculate IGST for inter-state</span>
+                                </div>
+                                <div class="feature-item completed">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <polyline points="20 6 9 17 4 12" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Auto-calculate CGST+SGST for intra-state</span>
+                                </div>
+                                <div class="feature-item completed">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <polyline points="20 6 9 17 4 12" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>GSTIN validation with state codes</span>
+                                </div>
+                                <div class="feature-item active">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="#8b5cf6" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" fill="#8b5cf6"/>
+                                    </svg>
+                                    <span>Professional PDF generation</span>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="bullet">•</span>
+                                    <span>HSN/SAC code support</span>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="bullet">•</span>
+                                    <span>Place of supply detection</span>
+                                </div>
+                            </div>
+                            <div class="code-preview">
+                                <div class="code-line">
+                                    <span class="code-keyword">Tax Rate:</span> <span class="code-value">18%</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-keyword">Transaction:</span> <span class="code-value">Inter-state (Maharashtra → Gujarat)</span>
+                                </div>
+                                <div class="code-line">
+                                    <span class="code-keyword">IGST:</span> <span class="code-value">18%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Built for Indian Businesses</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>GST Compliant</h3>
+                        <p>Fully compliant with Indian GST laws. Automatic IGST, CGST, and SGST calculations based on state codes.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Smart Calculations</h3>
+                        <p>Automatically detects inter-state vs intra-state transactions and applies correct tax rates.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>Professional PDFs</h3>
+                        <p>Generate print-ready invoices with all mandatory fields as per Rule 46 of CGST Rules.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>GSTIN Validation</h3>
+                        <p>Built-in validation for GSTIN format and state code matching for error-free invoices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Enter Your Details</h3>
+                        <p>Add your business information, address, and GSTIN (if registered)</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Add Client Info</h3>
+                        <p>Enter client details and the system auto-detects tax type based on states</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Add Line Items</h3>
+                        <p>Add products/services with HSN codes, quantities, and select 18% or 12% GST</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Generate Invoice</h3>
+                        <p>Preview and download your GST-compliant invoice as PDF</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to create your first invoice?</h2>
+                <p>Start generating GST-compliant invoices in minutes</p>
+                <a href="invoice.html" class="btn-primary btn-large">Get Started Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 InvoiceGen. Built for Indian businesses with ❤️</p>
+            <p class="footer-note">This tool generates invoices compliant with Indian GST laws as per CGST Act 2017 and Rules.</p>
+        </div>
+    </footer>
+</body>
+</html>

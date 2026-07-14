@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Invoice - InvoiceGen</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="invoice-page">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
+                        <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/>
+                        <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"/>
+                        <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="brand-name">InvoiceGen</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="invoice-container">
+        <div class="form-section">
+            <h1>Create Invoice</h1>
+            
+            <form id="invoiceForm">
+                <!-- Step 1: Supplier Details -->
+                <div class="form-step active" id="step1">
+                    <h2>Your Details (Supplier)</h2>
+                    
+                    <div class="form-group">
+                        <label for="supplierName">Business/Legal Name *</label>
+                        <input type="text" id="supplierName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supplierAddress">Address *</label>
+                        <textarea id="supplierAddress" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="supplierState">State *</label>
+                            <select id="supplierState" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="supplierPincode">Pincode</label>
+                            <input type="text" id="supplierPincode" maxlength="6">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="supplierGSTRegistered">
+                            GST Registered
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="supplierGSTINGroup" style="display: none;">
+                        <label for="supplierGSTIN">GSTIN *</label>
+                        <input type="text" id="supplierGSTIN" maxlength="15" placeholder="27AABCU9603R1ZM">
+                        <small>Format: 15 characters (State Code + PAN + Entity + Z + Checksum)</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="supplierPhone">Phone</label>
+                            <input type="tel" id="supplierPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="supplierEmail">Email</label>
+                            <input type="email" id="supplierEmail">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="nextStep(2)">Next: Client Details</button>
+                </div>
+
+                <!-- Step 2: Client Details -->
+                <div class="form-step" id="step2">
+                    <h2>Client Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="clientName">Business/Legal Name *</label>
+                        <input type="text" id="clientName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientAddress">Billing Address *</label>
+                        <textarea id="clientAddress" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientState">State *</label>
+                            <select id="clientState" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPincode">Pincode</label>
+                            <input type="text" id="clientPincode" maxlength="6">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="clientGSTRegistered">
+                            GST Registered
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="clientGSTINGroup" style="display: none;">
+                        <label for="clientGSTIN">GSTIN *</label>
+                        <input type="text" id="clientGSTIN" maxlength="15" placeholder="24AABCU9603R1ZM">
+                        <small>Format: 15 characters</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="previousStep(1)">Previous</button>
+                        <button type="button" class="btn-primary" onclick="nextStep(3)">Next: Invoice Details</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Invoice Details -->
+                <div class="form-step" id="step3">
+                    <h2>Invoice Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="invoiceNumber">Invoice Number *</label>
+                            <input type="text" id="invoiceNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="invoiceDate">Invoice Date *</label>
+                            <input type="date" id="invoiceDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="placeOfSupply">Place of Supply</label>
+                            <input type="text" id="placeOfSupply" readonly>
+                        </div>
+                    </div>
+
+                    <div class="transaction-type-info" id="transactionInfo" style="display: none;">
+                        <strong>Transaction Type:</strong> <span id="transactionType"></span><br>
+                        <strong>Tax Applied:</strong> <span id="taxType"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="previousStep(2)">Previous</button>
+                        <button type="button" class="btn-primary" onclick="nextStep(4)">Next: Add Items</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Line Items -->
+                <div class="form-step" id="step4">
+                    <h2>Invoice Items</h2>
+                    
+                    <div id="itemsContainer">
+                        <!-- Items will be added here -->
+                    </div>
+
+                    <button type="button" class="btn-secondary" onclick="addItem()">+ Add Item</button>
+
+                    <div class="invoice-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="summary-row" id="cgstRow" style="display: none;">
+                            <span>CGST:</span>
+                            <span id="cgstAmount">₹0.00</span>
+                        </div>
+                        <div class="summary-row" id="sgstRow" style="display: none;">
+                            <span>SGST:</span>
+                            <span id="sgstAmount">₹0.00</span>
+                        </div>
+                        <div class="summary-row" id="igstRow" style="display: none;">
+                            <span>IGST:</span>
+                            <span id="igstAmount">₹0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="totalAmount">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <small id="amountInWords"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="previousStep(3)">Previous</button>
+                        <button type="button" class="btn-primary" onclick="generateInvoice()">Generate Invoice</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Invoice Preview -->
+        <div class="preview-section" id="invoicePreview" style="display: none;">
+            <div class="preview-header">
+                <h2>Invoice Preview</h2>
+                <button type="button" class="btn-secondary" onclick="printInvoice()">Print</button>
+            </div>
+            <div class="invoice-document" id="invoiceDocument">
+                <!-- Invoice will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/state-codes.js"></script>
+    <script src="js/gst-calc.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
